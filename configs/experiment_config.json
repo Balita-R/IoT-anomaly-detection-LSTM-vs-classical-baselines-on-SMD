@@ -1,0 +1,32 @@
+{
+  "dataset": "SMD (Server Machine Dataset), machine-1-3",
+  "dataset_source": "https://github.com/NetManAIOps/OmniAnomaly/tree/master/ServerMachineDataset",
+  "dataset_files": {
+    "train": "data/machine-1-3_train.txt",
+    "test": "data/machine-1-3_test.txt",
+    "test_labels": "data/machine-1-3_test_label.txt"
+  },
+  "n_features": 38,
+  "window_size": 30,
+  "batch_size": 64,
+  "epochs": 15,
+  "learning_rate": 0.001,
+  "seeds_used": [42, 123, 7],
+  "val_frac": 0.2,
+  "validation_split_method": "random, at the window level (after windowing, not before) -- see decision log",
+  "standardization_std_floor": 0.01,
+  "lstm_hidden_size": 32,
+  "lstm_latent_size": 8,
+  "lstm_n_parameters": 19470,
+  "isolation_forest_contamination": 0.05,
+  "one_class_svm_nu": 0.05,
+  "one_class_svm_kernel": "rbf",
+  "one_class_svm_gamma": "scale",
+  "threshold_rule": "mean + k*std of each model's own TRAINING scores",
+  "threshold_k": 3.0,
+  "point_adjustment": "applied at the window level, not raw per-timestep level -- disclosed adaptation, see Methodology 3.4",
+  "hardware": "Google Colab T4 GPU (15GB VRAM), also fully runnable on CPU",
+  "mixed_precision_applicable": false,
+  "gradient_checkpointing_applicable": false,
+  "notes": "This config file is for reproducibility and documentation purposes. It is not used by the code itself, which reads hyperparameters from the command line or defaults in the code."
+}
