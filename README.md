@@ -18,7 +18,24 @@
   benchmark's own protocol — no anomaly labels exist for it, unlike the test file. This assumption
   is inherited from the dataset design and stated explicitly rather than independently verified.
 
+## Hardware Requirements
 
+All experiments are reproducible on a **Google Colab T4 GPU (15GB VRAM)** or equivalent
+consumer hardware — no proprietary cluster access is required or assumed. The pipeline also
+runs fully on CPU, since the model is small enough not to need GPU acceleration.
+
+| Requirement | Status |
+|---|---|
+| GPU | Google Colab T4 (15GB VRAM) — also CPU-compatible |
+| Mixed precision (FP16/BF16) | Not applicable — required only above 1B parameters; this model has 19,470 |
+| Gradient checkpointing | Not applicable — batch size never approaches available memory at this scale |
+| Peak VRAM usage | 38.142464 MB (measured via `torch.cuda.max_memory_allocated()`) |
+| Training wall-clock time | 27.59 seconds per seed |
+| Batch size | 64 |
+
+Peak VRAM and wall-clock time are recorded automatically in `results/train_meta.json` after
+each run (`peak_vram_mb`, `lstm_train_seconds`). Full hyperparameters are in
+`configs/experiment_config.json`.
   
 ## Setup and reproduction
 
